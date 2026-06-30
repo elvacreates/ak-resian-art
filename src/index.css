@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3F5745;
+  --color-primary-hover: #2D3E31;
+  --color-accent: #D4B483;
+  --color-accent-hover: #C5A372;
+  --color-bg-warm: #F7F3EE;
+  --color-bg-beige: #EFE6DC;
+  --color-charcoal: #1E1E1E;
+  --color-charcoal-muted: #666666;
+  --color-border-beige: #E5DDD3;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-luxury: 0 20px 40px -15px rgba(30, 30, 30, 0.08);
+  --shadow-luxury-hover: 0 30px 60px -20px rgba(30, 30, 30, 0.12);
+  --shadow-luxury-gold: 0 20px 40px -15px rgba(212, 180, 131, 0.15);
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float-delayed 8s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 20s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Luxury Global Elements */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-warm);
+  color: var(--color-charcoal);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-warm);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-beige);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* 3D Button Style */
+.btn-3d {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(0);
+}
+.btn-3d:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(63, 87, 69, 0.4);
+}
+.btn-3d:active {
+  transform: translateY(1px);
+}
+
+.btn-3d-gold {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(0);
+}
+.btn-3d-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(212, 180, 131, 0.5);
+}
+.btn-3d-gold:active {
+  transform: translateY(1px);
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Gold text gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #A88955 0%, #D4B483 50%, #F5E3C3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Interactive card hover */
+.card-hover-3d {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover-3d:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: var(--shadow-luxury);
+}
+
+/* Custom styled forms */
+input, select, textarea {
+  border: 1px solid var(--color-border-beige);
+  background-color: white;
+  transition: all 0.2s ease-in-out;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(63, 87, 69, 0.1);
+}
